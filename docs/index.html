@@ -215,6 +215,19 @@
   .btn-outline { border: 1px solid rgba(255, 255, 255, .28); color: #fff; background: rgba(255, 255, 255, .04); }
   .btn-outline:hover { background: rgba(255, 255, 255, .1); transform: translateY(-2px); }
   .install-note { margin: 18px 0 0; font-size: 13px; color: rgba(255, 255, 255, .62); position: relative; z-index: 1; }
+  .protect-help {
+    margin: 18px 0 0; position: relative; z-index: 1;
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 16px; padding: 14px 18px; font-size: 13.5px; color: rgba(255, 255, 255, .82);
+  }
+  .protect-help summary { cursor: pointer; font-weight: 700; color: #fff; font-size: 14px; }
+  .protect-help summary::marker { color: var(--gold); }
+  .protect-help p { margin: 10px 0 8px; }
+  .protect-help ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+  .protect-help li { margin: 0; }
+  .protect-help strong { color: #fff; }
+  .protect-help code { background: rgba(255, 255, 255, .12); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  .protect-help em { color: var(--gold); font-style: normal; font-weight: 600; }
   @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } .install-wrap { padding: 28px 22px; } }
 
   /* ---------- Privacy ---------- */
@@ -420,6 +433,17 @@
           <a class="btn btn-outline" data-repo-link href="https://github.com/Srijeetmalik/spendsense">Source on GitHub</a>
         </div>
         <p class="install-note">Updates: install a newer APK over the old one and your data stays. You can also add the repository to <strong>Obtainium</strong> to get new releases automatically. Requires Android 8.0 (API 26) or newer.</p>
+        <details class="protect-help">
+          <summary>Play Protect warned or blocked the install? Here's how to proceed</summary>
+          <p>SpendSense is signed with its own developer key instead of being distributed through Google Play, so Play Protect cannot verify the developer. The app is safe to install — the full source is public on GitHub, and every release is signed with the same key.</p>
+          <ul>
+            <li><strong>“Play Protect doesn’t recognize this app’s developer” or “Unsafe app blocked”:</strong> tap <em>More details</em> → <em>Install anyway</em>.</li>
+            <li><strong>Only “Blocked by Play Protect” with no install option:</strong> open the <strong>Play Store</strong> → tap your profile picture → <em>Play Protect</em> → gear icon → turn off <em>Scan apps with Play Protect</em>. Install the APK, then turn scanning back on.</li>
+            <li><strong>Xiaomi / Redmi / POCO:</strong> if MIUI/HyperOS Security scans the file, choose <em>Install anyway</em>; also check <em>Settings → Privacy protection → Special permissions → Install unknown apps</em>.</li>
+            <li><strong>Samsung:</strong> if Auto Blocker stops the install, open <em>Settings → Security and privacy → Auto Blocker</em> and temporarily turn off <em>Block app installs from unauthorized sources</em>.</li>
+            <li><strong>Verify the file:</strong> compare the APK's SHA-256 with the hash in the release notes (a <code>.sha256</code> file is attached to each release).</li>
+          </ul>
+        </details>
       </div>
     </div>
   </section>

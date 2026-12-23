@@ -70,16 +70,38 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           cp app/build/outputs/apk/release/app-release.apk "SpendSense-${VERSION}.apk"
+          sha256sum "SpendSense-${VERSION}.apk" > "SpendSense-${VERSION}.apk.sha256"
+          cat "SpendSense-${VERSION}.apk.sha256"
           ls -lh SpendSense-*.apk
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          SHA="$(cut -d' ' -f1 "SpendSense-${VERSION}.apk.sha256")"
+          cat > release-notes.md <<EOF
+          **SpendSense ${VERSION}** — a private, local-only expense tracker that turns bank & UPI SMS alerts into interactive spending charts. No account, no ads, no tracking and **no internet permission**.
+
+          ### Download
+          - **SpendSense-${VERSION}.apk** — signed release build (R8-minified), 1.6 MB, Android 8.0+
+          - SHA-256: \`${SHA}\` (also in the attached \`.sha256\` file)
+
+          ### Install
+          1. Download the APK on your phone and tap it. Allow "Install unknown apps" for Chrome or your file manager if asked.
+          2. Play Protect may warn because this is a self-signed app distributed outside Google Play: tap **More details → Install anyway**.
+             If it shows only "Blocked by Play Protect", open the Play Store → profile → Play Protect → gear icon → turn off **Scan apps with Play Protect**, install the APK, then turn scanning back on.
+          3. Finish onboarding and allow SpendSense to read bank/UPI SMS alerts.
+
+          Updating from an older SpendSense release keeps your data. Coming from an old debug build? Uninstall it first (different signing key).
+
+          **Full Changelog**: https://github.com/${{ github.repository }}/commits/${GITHUB_REF_NAME}
+          EOF
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" SpendSense-*.apk --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file release-notes.md
+            gh release upload "$GITHUB_REF_NAME" SpendSense-*.apk SpendSense-*.apk.sha256 --clobber
           else
-            gh release create "$GITHUB_REF_NAME" SpendSense-*.apk \
-              --title "SpendSense ${GITHUB_REF_NAME#v}" \
-              --generate-notes
+            gh release create "$GITHUB_REF_NAME" SpendSense-*.apk SpendSense-*.apk.sha256 \
+              --title "SpendSense ${VERSION}" \
+              --notes-file release-notes.md
           fi

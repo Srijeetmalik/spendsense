@@ -26,6 +26,15 @@ adb install -r SpendSense-1.0.0.apk
 >
 > Want automatic updates? Add the repository to [Obtainium](https://github.com/ImranR98/Obtainium) and it will notify you (or install) whenever a new GitHub Release is published.
 
+### Play Protect warned or blocked the install?
+SpendSense is self-signed and distributed outside Google Play, so Play Protect cannot verify the developer. The APK is safe to install and every release is signed with the same key.
+
+- **"Play Protect doesn't recognize this app's developer"** or **"Unsafe app blocked"** → tap **More details → Install anyway**.
+- **Only "Blocked by Play Protect"** (no install option) → open **Play Store → profile → Play Protect → gear icon** → turn off **Scan apps with Play Protect**, install the APK, then turn scanning back on.
+- **Xiaomi / Redmi / POCO** → if MIUI/HyperOS Security scans the file, choose **Install anyway**; make sure *Install unknown apps* is allowed for your browser/file manager.
+- **Samsung** → if **Auto Blocker** stops the install, turn it off temporarily in *Settings → Security and privacy*.
+- **Verify the download** → compare the APK's SHA-256 with the hash in the release notes (each release also has a `.sha256` file attached).
+
 ---
 
 ## Screenshots
