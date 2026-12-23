@@ -18,8 +18,7 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - uses: android-actions/setup-android@v3
-
+      # GitHub-hosted runners already ship the Android SDK and sdkmanager on PATH.
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses > /dev/null || true
