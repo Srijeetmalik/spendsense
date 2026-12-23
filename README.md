@@ -8,7 +8,7 @@ Built with native Kotlin and Jetpack Compose (Material 3). Package: `com.spendse
 
 ## Download & install
 
-Grab the latest signed APK from **[GitHub Releases](../../releases/latest)** — or open the landing page (GitHub Pages, served from `docs/`) for screenshots, install steps and the privacy policy.
+Grab the latest signed APK from **[GitHub Releases](https://github.com/Srijeetmalik/spendsense/releases/latest)** — or open the landing page at **[srijeetmalik.github.io/spendsense](https://srijeetmalik.github.io/spendsense/)** (served from `docs/`) for screenshots, install steps and the privacy policy.
 
 - **File:** `SpendSense-<version>.apk` — release-signed, R8-shrunk, Android 8.0+ (API 26–35)
 - **Source:** [github.com/Srijeetmalik/spendsense](https://github.com/Srijeetmalik/spendsense) · MIT License
