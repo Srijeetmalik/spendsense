@@ -1,0 +1,80 @@
+name: Release APK
+
+# Push a version tag (for example `v1.0.0`) and this workflow runs the tests, builds a signed,
+# R8-shrunk release APK and attaches it to a GitHub Release.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish signed APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools" > /dev/null
+
+      # Repository secrets (Settings -> Secrets and variables -> Actions):
+      #   KEYSTORE_BASE64   base64 of signing/spendsense-release.jks
+      #   KEYSTORE_PASSWORD password for the keystore
+      #   KEY_ALIAS         spendsense
+      #   KEY_PASSWORD      password for the key
+      - name: Decode signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p signing
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > signing/spendsense-release.jks
+
+      - name: Write keystore.properties
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          cat > keystore.properties <<EOF
+          storeFile=${{ github.workspace }}/signing/spendsense-release.jks
+          storePassword=${KEYSTORE_PASSWORD}
+          keyAlias=${KEY_ALIAS}
+          keyPassword=${KEY_PASSWORD}
+          EOF
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Test and build signed release APK
+        run: ./gradlew testDebugUnitTest assembleRelease --console=plain
+
+      - name: Rename APK for release
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          cp app/build/outputs/apk/release/app-release.apk "SpendSense-${VERSION}.apk"
+          ls -lh SpendSense-*.apk
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" SpendSense-*.apk --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" SpendSense-*.apk \
+              --title "SpendSense ${GITHUB_REF_NAME#v}" \
+              --generate-notes
+          fi
