@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — SpendSense</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root {
+    --forest: #146C53; --forest-deep: #0D3B2E; --mint-soft: #EEF8F3; --gold: #FFC56B;
+    --cream: #F5F6F1; --ink: #12211B; --muted: #5E6D66; --line: #E2E8E1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink); line-height: 1.65;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--forest); }
+  .wrap { width: min(780px, calc(100% - 40px)); margin: 0 auto; }
+  header { padding: 26px 0 0; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; }
+  main { padding: 26px 0 60px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 40px;
+    box-shadow: 0 26px 50px -42px rgba(13, 59, 46, .55);
+  }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--forest); }
+  h1 { font-size: clamp(30px, 4.6vw, 42px); letter-spacing: -.035em; line-height: 1.08; margin: 8px 0 6px; }
+  .updated { color: var(--muted); font-size: 13.5px; margin: 0 0 22px; }
+  h2 { font-size: 20px; letter-spacing: -.02em; margin: 30px 0 8px; }
+  p { margin: 0 0 12px; color: #2C3A34; }
+  .callout {
+    background: var(--mint-soft); border: 1px solid rgba(20, 108, 83, .16); border-radius: 18px;
+    padding: 18px 20px; margin: 20px 0 6px; font-size: 15.5px;
+  }
+  .callout strong { color: var(--forest-deep); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 6px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  code { background: #F1F4EF; padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  ul { margin: 0 0 12px; padding-left: 20px; color: #2C3A34; }
+  li { margin-bottom: 5px; }
+  .back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 14.5px; margin-top: 26px; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 0 0 40px; }
+  @media (max-width: 560px) { .card { padding: 26px 20px; border-radius: 22px; } th, td { padding: 9px 8px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><a class="brand" href="index.html"><img src="assets/icon.png" alt="">SpendSense</a></div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="card">
+      <div class="eyebrow">Legal</div>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: 23 December 2026</p>
+
+      <div class="callout">
+        <strong>In short:</strong> SpendSense processes your bank and UPI SMS alerts entirely on your phone.
+        It has no user accounts, no analytics, no ads, no third-party services — and <strong>no <code>INTERNET</code> permission</strong>.
+        Nothing you do in the app leaves your device.
+      </div>
+
+      <h2>What SpendSense collects</h2>
+      <p><strong>Nothing.</strong> SpendSense has no user accounts, no analytics, no crash reporting, no advertising SDKs and no third-party services.</p>
+
+      <h2>What SpendSense accesses, and why</h2>
+      <table>
+        <thead><tr><th>Permission</th><th>Why it is used</th><th>Where the data goes</th></tr></thead>
+        <tbody>
+          <tr><td><code>READ_SMS</code></td><td>To read existing bank and UPI transaction alert messages on your device so they can be turned into transactions.</td><td>Processed on-device; never transmitted.</td></tr>
+          <tr><td><code>RECEIVE_SMS</code></td><td>To detect new bank and UPI transaction alerts while the app is installed.</td><td>Processed on-device; never transmitted.</td></tr>
+        </tbody>
+      </table>
+      <p>SpendSense <strong>does not request the <code>INTERNET</code> permission</strong>. The app is technically incapable of uploading your messages, transactions or settings anywhere.</p>
+
+      <h2>How your data is stored</h2>
+      <ul>
+        <li>Parsed transactions are stored in a private SQLite database on your device.</li>
+        <li>Your budget, onboarding state and appearance settings are stored in private app preferences.</li>
+        <li>Cloud backup and device-to-device transfer are disabled (<code>allowBackup="false"</code>).</li>
+        <li>Messages from personal 10-digit phone numbers are ignored; only transactional alerts from alphanumeric sender IDs are parsed.</li>
+        <li>You can delete all transactions and sample data at any time from <strong>Settings → Your data</strong>. Uninstalling the app removes everything.</li>
+      </ul>
+
+      <h2>Data sharing</h2>
+      <p>SpendSense does not sell, share, rent or transmit any personal data or SMS content to anyone.</p>
+
+      <h2>Children's privacy</h2>
+      <p>SpendSense does not knowingly collect any information from anyone, including children.</p>
+
+      <h2>Open source</h2>
+      <p>SpendSense's source code is publicly available under the MIT License. You can inspect it to verify the claims in this policy.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If this policy changes, the updated version will be published in this repository with a new "Last updated" date. Because the app has no internet permission, it cannot change how it handles your data without you installing a new version.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy? Open an issue on the project's GitHub repository.</p>
+
+      <a class="back" href="index.html">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+        Back to SpendSense
+      </a>
+    </div>
+  </div>
+</main>
+<footer>SpendSense · private, local-only expense tracking</footer>
+</body>
+</html>

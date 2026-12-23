@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpendSense — Know where your money goes</title>
+<meta name="description" content="SpendSense turns your bank and UPI SMS alerts into clear, interactive spending charts. Private, local-only, open source — and it never asks for internet permission.">
+<meta property="og:title" content="SpendSense — Know where your money goes">
+<meta property="og:description" content="A private, local-only Android expense tracker powered by your bank SMS alerts. No account, no ads, no internet permission.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root {
+    --forest: #146C53;
+    --forest-deep: #0D3B2E;
+    --forest-ink: #0F4637;
+    --mint: #D5EFE2;
+    --mint-soft: #EEF8F3;
+    --gold: #FFC56B;
+    --gold-deep: #F2A73B;
+    --cream: #F5F6F1;
+    --ink: #12211B;
+    --muted: #5E6D66;
+    --line: #E2E8E1;
+    --card: #FFFFFF;
+    --radius: 24px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--forest); }
+  img { max-width: 100%; }
+  .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(245, 246, 241, .86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(226, 232, 225, .8);
+  }
+  .nav { display: flex; align-items: center; gap: 18px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+  .brand img { width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 6px 14px -6px rgba(13, 59, 46, .55); }
+  .nav-links { margin-left: auto; display: flex; align-items: center; gap: 26px; font-size: 14.5px; font-weight: 600; }
+  .nav-links a { color: var(--muted); text-decoration: none; }
+  .nav-links a:hover { color: var(--forest); }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--forest-deep); color: #fff !important;
+    padding: 9px 16px; border-radius: 999px; font-weight: 700;
+  }
+  .nav-cta:hover { background: var(--forest); }
+  @media (max-width: 820px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 62px 0 54px; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(720px 420px at 88% 6%, rgba(255, 197, 107, .32), transparent 65%),
+      radial-gradient(680px 460px at 4% 12%, rgba(20, 108, 83, .13), transparent 62%);
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.08fr .92fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--forest); background: rgba(20, 108, 83, .09);
+    border: 1px solid rgba(20, 108, 83, .16); padding: 7px 14px; border-radius: 999px;
+  }
+  .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--forest); display: inline-block; }
+  h1 {
+    font-size: clamp(36px, 5vw, 58px); line-height: 1.03; letter-spacing: -.04em;
+    margin: 20px 0 18px; font-weight: 800;
+  }
+  h1 em { font-style: normal; color: var(--forest); }
+  .lede { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 0 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 24px; border-radius: 16px; font-weight: 700; font-size: 16px;
+    text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #146C53, #0D3B2E); color: #fff;
+    box-shadow: 0 16px 30px -14px rgba(13, 59, 46, .7);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 34px -14px rgba(13, 59, 46, .75); }
+  .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 10px 24px -20px rgba(13, 59, 46, .5); }
+  .btn-ghost:hover { border-color: rgba(20, 108, 83, .35); transform: translateY(-2px); }
+  .meta-line { margin-top: 18px; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .meta-line span { display: inline-flex; align-items: center; gap: 6px; }
+  .meta-line svg { width: 15px; height: 15px; color: var(--forest); flex: none; }
+
+  .hero-visual { position: relative; display: flex; justify-content: center; }
+  .phone {
+    width: min(310px, 82vw); border-radius: 42px; padding: 10px;
+    background: linear-gradient(160deg, #1C2A24, #0B1310);
+    box-shadow: 0 40px 70px -34px rgba(13, 59, 46, .75), 0 0 0 1px rgba(255, 255, 255, .06) inset;
+    transform: rotate(1.5deg);
+  }
+  .phone img { display: block; width: 100%; border-radius: 33px; }
+  .float-chip {
+    position: absolute; background: #fff; border-radius: 18px; padding: 12px 15px;
+    box-shadow: 0 20px 40px -22px rgba(13, 59, 46, .6); border: 1px solid rgba(226, 232, 225, .9);
+    display: flex; align-items: center; gap: 11px; font-size: 13px;
+  }
+  .float-chip strong { display: block; font-size: 14.5px; }
+  .float-chip small { color: var(--muted); font-size: 12px; }
+  .float-chip .ic {
+    width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    background: var(--mint-soft); color: var(--forest); flex: none;
+  }
+  .float-chip .ic.gold { background: #FFF3DD; color: #A8620A; }
+  .float-chip svg { width: 19px; height: 19px; }
+  .chip-a { top: 46px; left: max(-6px, -1vw); }
+  .chip-b { bottom: 58px; right: max(-4px, -1vw); }
+  @media (max-width: 940px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding-top: 40px; }
+    .float-chip { display: none; }
+  }
+
+  /* ---------- Trust strip ---------- */
+  .trust { padding: 6px 0 10px; }
+  .trust-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px;
+    box-shadow: 0 20px 40px -34px rgba(13, 59, 46, .45);
+  }
+  .trust-item { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 14.5px; }
+  .trust-item .ic {
+    width: 38px; height: 38px; border-radius: 12px; background: var(--mint-soft); color: var(--forest);
+    display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .trust-item svg { width: 20px; height: 20px; }
+  .trust-item small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+  @media (max-width: 820px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .trust-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Sections ---------- */
+  section { padding: 58px 0 8px; }
+  .sec-head { max-width: 640px; margin-bottom: 28px; }
+  .sec-head .kicker { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--forest); }
+  .sec-head h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.03em; line-height: 1.1; margin: 8px 0 10px; }
+  .sec-head p { color: var(--muted); margin: 0; font-size: 16px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feature {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+    box-shadow: 0 22px 44px -38px rgba(13, 59, 46, .5);
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .feature:hover { transform: translateY(-3px); box-shadow: 0 28px 48px -36px rgba(13, 59, 46, .55); }
+  .feature .ic {
+    width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    background: var(--mint-soft); color: var(--forest); margin-bottom: 16px;
+  }
+  .feature .ic.gold { background: #FFF3DD; color: #A8620A; }
+  .feature .ic svg { width: 22px; height: 22px; }
+  .feature h3 { font-size: 17px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .feature p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
+
+  /* ---------- Screenshots ---------- */
+  .shots {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 18px;
+  }
+  .shot { text-align: center; }
+  .shot img {
+    width: 100%; display: block; border-radius: 26px;
+    box-shadow: 0 28px 46px -30px rgba(13, 59, 46, .65), 0 0 0 1px rgba(13, 59, 46, .07);
+    background: #fff;
+  }
+  .shot span { display: inline-block; margin-top: 11px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  @media (max-width: 900px) { .shots { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .shots { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; } }
+
+  /* ---------- Install ---------- */
+  .install-wrap {
+    background: linear-gradient(160deg, #0F4637, #0B3327 70%);
+    border-radius: 32px; padding: 42px; color: #fff; position: relative; overflow: hidden;
+  }
+  .install-wrap::after {
+    content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+    right: -120px; top: -160px; background: radial-gradient(circle, rgba(255, 197, 107, .28), transparent 65%);
+    pointer-events: none;
+  }
+  .install-wrap .kicker { color: var(--gold); }
+  .install-wrap h2 { color: #fff; }
+  .install-wrap .sec-head p { color: rgba(255, 255, 255, .74); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; z-index: 1; }
+  .step {
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 20px; padding: 20px;
+  }
+  .step .n {
+    width: 30px; height: 30px; border-radius: 10px; background: var(--gold); color: #4A2800;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; margin-bottom: 12px;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 16px; }
+  .step p { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, .76); }
+  .install-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 26px; position: relative; z-index: 1; }
+  .btn-gold { background: linear-gradient(135deg, #FFD68F, #FFC56B); color: #3B2200; box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .45); }
+  .btn-gold:hover { transform: translateY(-2px); }
+  .btn-outline { border: 1px solid rgba(255, 255, 255, .28); color: #fff; background: rgba(255, 255, 255, .04); }
+  .btn-outline:hover { background: rgba(255, 255, 255, .1); transform: translateY(-2px); }
+  .install-note { margin: 18px 0 0; font-size: 13px; color: rgba(255, 255, 255, .62); position: relative; z-index: 1; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } .install-wrap { padding: 28px 22px; } }
+
+  /* ---------- Privacy ---------- */
+  .privacy-card {
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center;
+    background: #fff; border: 1px solid var(--line); border-radius: 32px; padding: 38px;
+    box-shadow: 0 26px 50px -42px rgba(13, 59, 46, .55);
+  }
+  .privacy-card h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.03em; margin: 8px 0 12px; line-height: 1.12; }
+  .privacy-card p { color: var(--muted); margin: 0 0 14px; }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; font-weight: 600; }
+  .checks .tick {
+    width: 26px; height: 26px; border-radius: 9px; background: var(--mint-soft); color: var(--forest);
+    display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px;
+  }
+  .checks svg { width: 15px; height: 15px; }
+  .checks small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; }
+  @media (max-width: 820px) { .privacy-card { grid-template-columns: 1fr; padding: 28px 22px; } }
+
+  /* ---------- Footer ---------- */
+  footer.site { margin-top: 64px; border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 13.5px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
+  .foot a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .foot a:hover { color: var(--forest); }
+  .foot .brand { font-size: 15px; }
+  .foot .brand img { width: 26px; height: 26px; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">SpendSense</a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">Install</a>
+      <a href="#privacy">Privacy</a>
+      <a class="nav-cta" data-releases-link href="https://github.com/OWNER/spendsense/releases/latest">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+        Download
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><i></i>Private by design · No internet permission</span>
+        <h1>Know where your money goes — <em>straight from your bank SMS.</em></h1>
+        <p class="lede">SpendSense reads your bank and UPI transaction alerts on your phone, sorts them into categories and turns them into clear, interactive spending charts. No account, no ads, no cloud.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-releases-link href="https://github.com/OWNER/spendsense/releases/latest">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+            Download APK
+          </a>
+          <a class="btn btn-ghost" data-repo-link href="https://github.com/OWNER/spendsense">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+            View source
+          </a>
+        </div>
+        <div class="meta-line">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>Android 8.0+</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.7-4.1-1.3-7-5.3-7-9.7V6z"/><path d="M9 12l2 2 4-4"/></svg>Signed release APK</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Free &amp; open source (MIT)</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone">
+          <img src="screenshots/02-home-overview.png" alt="SpendSense home dashboard with monthly spend, budget progress and spending trend chart" width="820" height="1778">
+        </div>
+        <div class="float-chip chip-a">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v11H8l-4 4z"/><path d="M8 10h8M8 13.5h5"/></svg></span>
+          <span><strong>Bank SMS detected</strong><small>Parsed right on your phone</small></span>
+        </div>
+        <div class="float-chip chip-b">
+          <span class="ic gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg></span>
+          <span><strong>₹41,459 this month</strong><small>−3% vs last month</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <span>No account<small>No sign-up, no email</small></span>
+        </div>
+        <div class="trust-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></span>
+          <span>No ads or tracking<small>Zero third-party SDKs</small></span>
+        </div>
+        <div class="trust-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.5 4.2 5.6 4.2 9s-1.4 6.5-4.2 9c-2.8-2.5-4.2-5.6-4.2-9S9.2 5.5 12 3z"/></svg></span>
+          <span>No internet permission<small>Cannot upload anything</small></span>
+        </div>
+        <div class="trust-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <span>100% on-device<small>Your SMS never leaves your phone</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">What it does</div>
+        <h2>Your spending, automatically organised.</h2>
+        <p>Every transaction alert from your bank becomes a clean entry — categorised, searchable and charted.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v11H8l-4 4z"/><path d="M8 10h8M8 13.5h5"/></svg></div>
+          <h3>Automatic SMS tracking</h3>
+          <p>Detects debits and credits in bank and UPI alerts, skips OTPs, failed payments and marketing texts, and ignores personal messages from phone numbers.</p>
+        </div>
+        <div class="feature">
+          <div class="ic gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/></svg></div>
+          <h3>Monthly spending trend</h3>
+          <p>An interactive six-month bar chart with a budget line. Tap any month to see its totals and how it compares with the month before.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 12V3.5"/><path d="M12 12l6.5 5"/></svg></div>
+          <h3>Category breakdowns</h3>
+          <p>A tappable donut chart splits spending across Food, Transport, Shopping, Bills, Health and more, with merchants grouped under each category.</p>
+        </div>
+        <div class="feature">
+          <div class="ic gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2.1 2.1.7-2.1.7L19 21.6l-.7-2.1-2.1-.7 2.1-.7z"/></svg></div>
+          <h3>Insights that explain habits</h3>
+          <p>Weekday vs weekend patterns, top merchants, biggest purchases and plain-language observations — all computed on your device.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><path d="M16 14.5h2"/></svg></div>
+          <h3>Budgets that warn you early</h3>
+          <p>Set a monthly budget and watch the progress bar change colour as you approach the limit. Add or edit transactions manually any time.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
+          <h3>Light &amp; dark, your way</h3>
+          <p>A polished Material 3 design with a dark-mode toggle in Settings → Appearance. Follow the system theme or override it any time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">A look inside</div>
+        <h2>Real screens from the app.</h2>
+        <p>Every screenshot below is rendered from the real app — home, insights, transactions and dark mode.</p>
+      </div>
+      <div class="shots">
+        <div class="shot"><img src="screenshots/02-home-overview.png" alt="Home overview" loading="lazy"><span>Home overview</span></div>
+        <div class="shot"><img src="screenshots/03-home-category-donut.png" alt="Category donut chart" loading="lazy"><span>Category donut</span></div>
+        <div class="shot"><img src="screenshots/04-insights-trend.png" alt="Monthly trend insight" loading="lazy"><span>Spending trend</span></div>
+        <div class="shot"><img src="screenshots/05-insights-highlights.png" alt="Highlights and top merchants" loading="lazy"><span>Highlights</span></div>
+        <div class="shot"><img src="screenshots/08-insights-merchants.png" alt="Top merchants" loading="lazy"><span>Top merchants</span></div>
+        <div class="shot"><img src="screenshots/09-transactions.png" alt="Transactions list" loading="lazy"><span>Transactions</span></div>
+        <div class="shot"><img src="screenshots/12-home-dark.png" alt="Home in dark mode" loading="lazy"><span>Dark mode</span></div>
+        <div class="shot"><img src="screenshots/15-settings-dark.png" alt="Settings with dark mode toggle" loading="lazy"><span>Appearance settings</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="install-wrap">
+        <div class="sec-head">
+          <div class="kicker">Get the app</div>
+          <h2>Install in under a minute.</h2>
+          <p>SpendSense is distributed directly as a signed APK from GitHub Releases — no Play Store account or review needed.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="n">1</div>
+            <h3>Download the APK</h3>
+            <p>Grab the latest <code>SpendSense-x.y.z.apk</code> from the Releases page on your Android phone.</p>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <h3>Allow the install</h3>
+            <p>Tap the downloaded file and allow “Install unknown apps” for Chrome or your file manager. If Play Protect warns about a sideloaded app, choose <em>More details → Install anyway</em>.</p>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <h3>Open &amp; grant SMS access</h3>
+            <p>Finish the short onboarding, allow SpendSense to read bank/UPI alerts, and optionally load sample data to explore first.</p>
+          </div>
+        </div>
+        <div class="install-actions">
+          <a class="btn btn-gold" data-releases-link href="https://github.com/OWNER/spendsense/releases/latest">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+            Latest release
+          </a>
+          <a class="btn btn-outline" data-repo-link href="https://github.com/OWNER/spendsense">Source on GitHub</a>
+        </div>
+        <p class="install-note">Updates: install a newer APK over the old one and your data stays. You can also add the repository to <strong>Obtainium</strong> to get new releases automatically. Requires Android 8.0 (API 26) or newer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <div class="privacy-card">
+        <div>
+          <div class="kicker" style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);">Privacy</div>
+          <h2>Your SMS never leaves your phone.</h2>
+          <p>SpendSense is built so that privacy is not a promise you have to trust — it is enforced by the operating system. The app does not even request the <code>INTERNET</code> permission, so it is technically incapable of sending your messages or spending anywhere.</p>
+          <p>Transactions live in a private database on your device, cloud backup is disabled, and you can wipe everything from Settings → Your data at any moment.</p>
+          <a class="btn btn-ghost" href="privacy.html" style="padding:12px 20px;font-size:14.5px;">Read the privacy policy</a>
+        </div>
+        <ul class="checks">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>No <code>INTERNET</code> permission<small>Only <code>READ_SMS</code> and <code>RECEIVE_SMS</code> are requested</small></span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>Local SQLite database only<small>No server, no account, no sync</small></span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>Cloud backup switched off<small><code>allowBackup="false"</code> and data-extraction rules exclude everything</small></span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>No analytics, ads or third-party SDKs<small>Just AndroidX, Compose and Kotlin coroutines</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">SpendSense</a>
+    <div class="foot-links">
+      <a data-repo-link href="https://github.com/OWNER/spendsense">GitHub</a>
+      <a data-releases-link href="https://github.com/OWNER/spendsense/releases/latest">Releases</a>
+      <a data-issues-link href="https://github.com/OWNER/spendsense/issues">Report an issue</a>
+      <a href="privacy.html">Privacy</a>
+      <a data-license-link href="https://github.com/OWNER/spendsense/blob/main/LICENSE">MIT License</a>
+    </div>
+    <span>Made with Kotlin &amp; Jetpack Compose · v1.0.0</span>
+  </div>
+</footer>
+
+<script>
+  // On GitHub Pages, derive the repository URL from <user>.github.io/<repo>/ so every link works
+  // without hard-coding the owner. Local previews fall back to the static hrefs above.
+  (function () {
+    var host = location.hostname;
+    if (!/\.github\.io$/.test(host)) return;
+    var user = host.split('.')[0];
+    var repo = location.pathname.split('/').filter(Boolean)[0] || 'spendsense';
+    var base = 'https://github.com/' + user + '/' + repo;
+    var map = {
+      'data-repo-link': base,
+      'data-releases-link': base + '/releases/latest',
+      'data-issues-link': base + '/issues',
+      'data-license-link': base + '/blob/main/LICENSE'
+    };
+    Object.keys(map).forEach(function (attr) {
+      document.querySelectorAll('[' + attr + ']').forEach(function (el) { el.href = map[attr]; });
+    });
+  })();
+</script>
+</body>
+</html>

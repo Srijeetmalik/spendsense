@@ -1,0 +1,9 @@
+# Keep shell scripts LF so they run on Linux CI runners; Windows scripts stay CRLF.
+* text=auto
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.ttf binary
+*.jks binary

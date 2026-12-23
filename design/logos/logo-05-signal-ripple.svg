@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.55" r="0.8">
+      <stop offset="0" stop-color="#1A7358"/>
+      <stop offset="0.6" stop-color="#11503F"/>
+      <stop offset="1" stop-color="#0B3327"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD68F"/>
+      <stop offset="1" stop-color="#FFC56B"/>
+    </linearGradient>
+    <clipPath id="clip"><rect x="0" y="0" width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+    
+    <circle cx="256" cy="272" r="215" fill="#FFFFFF" opacity="0.035"/>
+    <path d="M 277.88 147.91 A 126 126 0 1 0 374.40 228.91" fill="none" stroke="#D5EFE2" stroke-width="24" stroke-linecap="round" opacity="0.95"/><path d="M 285.87 102.61 A 172 172 0 1 0 417.63 213.17" fill="none" stroke="#D5EFE2" stroke-width="22" stroke-linecap="round" opacity="0.62"/><path d="M 293.86 57.31 A 218 218 0 1 0 460.85 197.44" fill="none" stroke="#D5EFE2" stroke-width="20" stroke-linecap="round" opacity="0.34"/>
+    <circle cx="256" cy="272" r="74" fill="#0C382C" opacity="0.35"/>
+    <circle cx="256" cy="272" r="64" fill="url(#coin)"/>
+    <g transform="translate(212.00 219.20) scale(0.88)" fill="none" stroke="#0E4436" stroke-width="14.0" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 12 10 H 82"/>
+      <path d="M 12 32 H 86"/>
+      <path d="M 56 10 C 74 10 86 18 86 32 C 86 46 72 54 52 54"/>
+      <path d="M 48 54 C 56 72 68 94 84 111"/>
+    </g>
+    <path d="M 390 110 C 398.6 133.4 398.6 133.4 422 142
+      C 398.6 150.6 398.6 150.6 390 174
+      C 381.4 150.6 381.4 150.6 358 142
+      C 381.4 133.4 381.4 133.4 390 110 Z" fill="#FFC56B" opacity="1.0"/>
+    
+  </g>
+</svg>

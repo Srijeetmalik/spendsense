@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0" stop-color="#1A7358"/>
+      <stop offset="0.6" stop-color="#11503F"/>
+      <stop offset="1" stop-color="#0B3327"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD68F"/>
+      <stop offset="1" stop-color="#FFC56B"/>
+    </linearGradient>
+    <clipPath id="clip"><rect x="0" y="0" width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+    
+    <circle cx="256" cy="256" r="230" fill="#FFFFFF" opacity="0.04"/>
+    <path d="M 256 256 C 232 232 224 188 256 136 C 288 188 280 232 256 256 Z" fill="#1B8367" transform="rotate(0 256 256)"/><path d="M 256 256 C 232 232 224 188 256 136 C 288 188 280 232 256 256 Z" fill="#1B8367" transform="rotate(90 256 256)"/><path d="M 256 256 C 232 232 224 188 256 136 C 288 188 280 232 256 256 Z" fill="#1B8367" transform="rotate(180 256 256)"/><path d="M 256 256 C 232 232 224 188 256 136 C 288 188 280 232 256 256 Z" fill="#1B8367" transform="rotate(270 256 256)"/><path d="M 256 256 C 220 222 208 160 256 90 C 304 160 292 222 256 256 Z" fill="#D5EFE2" transform="rotate(45 256 256)"/><path d="M 256 256 C 220 222 208 160 256 90 C 304 160 292 222 256 256 Z" fill="#86D9B9" transform="rotate(135 256 256)"/><path d="M 256 256 C 220 222 208 160 256 90 C 304 160 292 222 256 256 Z" fill="#D5EFE2" transform="rotate(225 256 256)"/><path d="M 256 256 C 220 222 208 160 256 90 C 304 160 292 222 256 256 Z" fill="#86D9B9" transform="rotate(315 256 256)"/>
+    <circle cx="256" cy="256" r="80" fill="url(#coin)"/>
+    <g transform="translate(206.00 196.00) scale(1.0)" fill="none" stroke="#0E4436" stroke-width="14.0" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 10 8 H 82"/>
+      <path d="M 10 34 H 86"/>
+      <path d="M 56 8 C 74 8 86 17 86 34 C 86 48 72 54 52 54"/>
+      <path d="M 48 54 C 56 72 68 94 84 111"/>
+    </g>
+    
+  </g>
+</svg>

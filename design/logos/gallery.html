@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpendSense — App icon concepts</title>
+<style>
+  :root {
+    --forest: #146C53;
+    --deep: #0D3B2E;
+    --mint: #D5EFE2;
+    --gold: #FFC56B;
+    --ink: #12211B;
+    --muted: #627069;
+    --line: #E4E9E2;
+    --cream: #F5F6F1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 520px at 88% -8%, rgba(255,197,107,.22), transparent 65%),
+      radial-gradient(900px 500px at 0% 0%, rgba(20,108,83,.10), transparent 60%),
+      var(--cream);
+    min-height: 100vh;
+  }
+  header {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 46px 32px 8px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--forest);
+    background: rgba(20,108,83,.09);
+    border: 1px solid rgba(20,108,83,.14);
+    padding: 7px 13px;
+    border-radius: 999px;
+  }
+  h1 {
+    font-size: clamp(30px, 4.4vw, 50px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    margin: 18px 0 10px;
+    font-weight: 800;
+  }
+  h1 span { color: var(--forest); }
+  .lede {
+    max-width: 720px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 0;
+  }
+  .palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .palette span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 1px solid rgba(0,0,0,.12);
+    display: inline-block;
+  }
+  main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 26px 32px 64px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 22px 22px 20px;
+    box-shadow: 0 18px 40px -30px rgba(13,59,46,.45);
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 46px -28px rgba(13,59,46,.5);
+  }
+  .card.current {
+    border-color: rgba(20,108,83,.32);
+    background: linear-gradient(180deg, #fff, #F7FBF8);
+  }
+  .card.chosen {
+    border-color: #FFC56B;
+    box-shadow: 0 22px 44px -28px rgba(20,108,83,.55), 0 0 0 2px rgba(255,197,107,.55);
+  }
+  .card.chosen .num { background: var(--gold); color: #4A2800; }
+  .art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    padding: 20px 8px 22px;
+  }
+  .hero-icon {
+    width: 176px; height: 176px;
+    border-radius: 38px;
+    box-shadow: 0 22px 34px -18px rgba(13,59,46,.55), 0 0 0 1px rgba(13,59,46,.06);
+    display: block;
+  }
+  .sizes { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .size-chip {
+    width: 76px; height: 76px;
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--cream);
+    border: 1px solid var(--line);
+  }
+  .size-chip.dark { background: #101A16; border-color: #1E2C25; }
+  .size-chip img { width: 52px; height: 52px; border-radius: 14px; display: block; }
+  .size-chip.small { width: 58px; height: 58px; border-radius: 17px; }
+  .size-chip.small img { width: 38px; height: 38px; border-radius: 10px; }
+  .meta { display: flex; align-items: flex-start; gap: 12px; }
+  .num {
+    flex: none;
+    width: 34px; height: 34px;
+    border-radius: 11px;
+    background: var(--mint);
+    color: var(--deep);
+    font-weight: 800;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .card.current .num { background: var(--gold); color: #4A2800; }
+  h2 { font-size: 20px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 7px;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+  footer {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px 56px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  footer strong { color: var(--ink); }
+  .note {
+    background: #fff;
+    border: 1px dashed rgba(20,108,83,.35);
+    border-radius: 18px;
+    padding: 16px 20px;
+  }
+  @media (max-width: 560px) {
+    header { padding: 30px 18px 4px; }
+    main { padding: 18px 18px 44px; gap: 16px; }
+    footer { padding: 0 18px 40px; }
+    .art { gap: 16px; }
+    .hero-icon { width: 150px; height: 150px; border-radius: 32px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">SpendSense · App icon concepts</div>
+  <h1>Pick a new face for <span>SpendSense.</span></h1>
+  <p class="lede">Six vector concepts, drawn in the app's forest-green, mint and gold palette. Each one is a clean scalable mark, so whichever you choose can go straight into the launcher icon (and the in-app header).</p>
+  <div class="palette">
+    <span><i class="dot" style="background:#146C53"></i>Forest #146C53</span>
+    <span><i class="dot" style="background:#0D3B2E"></i>Deep #0D3B2E</span>
+    <span><i class="dot" style="background:#D5EFE2"></i>Mint #D5EFE2</span>
+    <span><i class="dot" style="background:#FFC56B"></i>Gold #FFC56B</span>
+    <span><i class="dot" style="background:#FCFAF4"></i>Cream #FCFAF4</span>
+  </div>
+</header>
+
+<main>
+  <article class="card current">
+    <div class="art">
+      <img class="hero-icon" src="png/logo-00-current.png" alt="Original SpendSense icon">
+      <div class="sizes">
+        <div class="size-chip"><img src="png/logo-00-current.png" alt=""></div>
+        <div class="size-chip dark"><img src="png/logo-00-current.png" alt=""></div>
+        <div class="size-chip small"><img src="png/logo-00-current.png" alt=""></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="num">Orig</div>
+      <div>
+        <span class="tag">Original icon</span>
+        <h2>Rising Bars</h2>
+        <p>Three ascending bars with a small gold Rupee coin — the first icon SpendSense shipped with. Calm and chart-like, but the ₹ is tiny at launcher size.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="art">
+      <img class="hero-icon" src="png/logo-01-rupee-spark.png" alt="Rupee Spark icon">
+      <div class="sizes">
+        <div class="size-chip"><img src="png/logo-01-rupee-spark.png" alt=""></div>
+        <div class="size-chip dark"><img src="png/logo-01-rupee-spark.png" alt=""></div>
+        <div class="size-chip small"><img src="png/logo-01-rupee-spark.png" alt=""></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="num">01</div>
+      <div>
+        <span class="tag">Bold &amp; confident</span>
+        <h2>Rupee Spark</h2>
+        <p>A large white ₹ whose lower stroke sweeps upward like a rising trend, finished with a gold spark. The most direct, instantly readable option — finance first, very strong at small sizes.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="art">
+      <img class="hero-icon" src="png/logo-02-sms-bubble.png" alt="SMS Bubble icon">
+      <div class="sizes">
+        <div class="size-chip"><img src="png/logo-02-sms-bubble.png" alt=""></div>
+        <div class="size-chip dark"><img src="png/logo-02-sms-bubble.png" alt=""></div>
+        <div class="size-chip small"><img src="png/logo-02-sms-bubble.png" alt=""></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="num">02</div>
+      <div>
+        <span class="tag">Clever &amp; friendly</span>
+        <h2>SMS Bubble</h2>
+        <p>A white message bubble holding the ₹ symbol, with a gold alert dot on the corner. Tells the “spend tracking straight from bank SMS” story without needing a single word.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="art">
+      <img class="hero-icon" src="png/logo-03-rising-bars.png" alt="Rising Bars icon">
+      <div class="sizes">
+        <div class="size-chip"><img src="png/logo-03-rising-bars.png" alt=""></div>
+        <div class="size-chip dark"><img src="png/logo-03-rising-bars.png" alt=""></div>
+        <div class="size-chip small"><img src="png/logo-03-rising-bars.png" alt=""></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="num">03</div>
+      <div>
+        <span class="tag">Minimal &amp; premium</span>
+        <h2>Rising Bars+</h2>
+        <p>An evolution of the current icon: taller, cleaner mint bars with a larger gold coin at the peak. Familiar to existing users, but sharper and more legible at 48 px.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card chosen">
+    <div class="art">
+      <img class="hero-icon" src="png/logo-04-sense-bloom.png" alt="Sense Bloom icon">
+      <div class="sizes">
+        <div class="size-chip"><img src="png/logo-04-sense-bloom.png" alt=""></div>
+        <div class="size-chip dark"><img src="png/logo-04-sense-bloom.png" alt=""></div>
+        <div class="size-chip small"><img src="png/logo-04-sense-bloom.png" alt=""></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="num">04</div>
+      <div>
+        <span class="tag">Chosen · Calm &amp; distinctive</span>
+        <h2>Sense Bloom</h2>
+        <p>Mint petals opening around a gold ₹ coin — a softer, wellness-style mark that leans into “sense” and mindfulness. The most unique silhouette in the set, and the ₹ coin is drawn larger with extra bar spacing so it stays crisp at launcher size.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="art">
+      <img class="hero-icon" src="png/logo-05-signal-ripple.png" alt="Signal Ripple icon">
+      <div class="sizes">
+        <div class="size-chip"><img src="png/logo-05-signal-ripple.png" alt=""></div>
+        <div class="size-chip dark"><img src="png/logo-05-signal-ripple.png" alt=""></div>
+        <div class="size-chip small"><img src="png/logo-05-signal-ripple.png" alt=""></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="num">05</div>
+      <div>
+        <span class="tag">Modern &amp; techy</span>
+        <h2>Signal Ripple</h2>
+        <p>Concentric ripples radiate from a gold ₹ coin like a contactless signal — a nod to instant payment alerts and “sensing” your spending. Elegant and a little futuristic.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="art">
+      <img class="hero-icon" src="png/logo-06-coin-loop-light.png" alt="Coin Loop icon">
+      <div class="sizes">
+        <div class="size-chip"><img src="png/logo-06-coin-loop-light.png" alt=""></div>
+        <div class="size-chip dark"><img src="png/logo-06-coin-loop-light.png" alt=""></div>
+        <div class="size-chip small"><img src="png/logo-06-coin-loop-light.png" alt=""></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="num">06</div>
+      <div>
+        <span class="tag">Fresh &amp; optimistic</span>
+        <h2>Coin Loop</h2>
+        <p>A light cream icon with a sweeping green loop that ends in a gold arrow around a green ₹ coin. Stands out on a crowded home screen and feels airy, positive and approachable.</p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="note">
+    <strong>Chosen: 04 Sense Bloom.</strong> It is now the Android launcher icon (adaptive icon for all densities, plus a single-colour silhouette for Android 13+ themed icons) and the in-app brand mark on onboarding and loading. The ₹ coin was redrawn larger with extra spacing between the two top bars so the glyph stays crisp at small sizes. The other concepts stay here as references for future refreshes.
+  </div>
+</footer>
+</body>
+</html>

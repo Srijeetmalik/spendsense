@@ -1,0 +1,26 @@
+# Gradle / Android Studio
+*.iml
+.gradle/
+.idea/
+.kotlin/
+local.properties
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+app/release/
+
+# Signing material — never commit these
+*.keystore
+*.jks
+keystore.properties
+signing/
+
+# Local build output (APKs are distributed through GitHub Releases)
+dist/
+*.apk
+*.aab
+
+# OS noise
+.DS_Store
+Thumbs.db

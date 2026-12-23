@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sense Bloom: eight petals opening around a gold Rupee coin. Artwork is drawn in the
+         512-unit concept space and scaled into the adaptive foreground; the bloom spans ~61dp
+         so it sits comfortably inside the 66dp safe zone on every launcher mask. -->
+    <group
+        android:translateX="6.64"
+        android:translateY="6.64"
+        android:scaleX="0.185"
+        android:scaleY="0.185">
+        <!-- cardinal petals (behind) -->
+        <path
+            android:fillColor="#1B8367"
+            android:pathData="M 256.00 256.00 C 232.00 232.00 224.00 188.00 256.00 136.00 C 288.00 188.00 280.00 232.00 256.00 256.00 Z" />
+        <path
+            android:fillColor="#1B8367"
+            android:pathData="M 256.00 256.00 C 280.00 232.00 324.00 224.00 376.00 256.00 C 324.00 288.00 280.00 280.00 256.00 256.00 Z" />
+        <path
+            android:fillColor="#1B8367"
+            android:pathData="M 256.00 256.00 C 280.00 280.00 288.00 324.00 256.00 376.00 C 224.00 324.00 232.00 280.00 256.00 256.00 Z" />
+        <path
+            android:fillColor="#1B8367"
+            android:pathData="M 256.00 256.00 C 232.00 280.00 188.00 288.00 136.00 256.00 C 188.00 224.00 232.00 232.00 256.00 256.00 Z" />
+        <!-- diagonal petals (front), alternating mint tones -->
+        <path
+            android:fillColor="#D5EFE2"
+            android:pathData="M 256.00 256.00 C 254.59 206.50 289.94 154.18 373.38 138.62 C 357.82 222.06 305.50 257.41 256.00 256.00 Z" />
+        <path
+            android:fillColor="#86D9B9"
+            android:pathData="M 256.00 256.00 C 305.50 254.59 357.82 289.94 373.38 373.38 C 289.94 357.82 254.59 305.50 256.00 256.00 Z" />
+        <path
+            android:fillColor="#D5EFE2"
+            android:pathData="M 256.00 256.00 C 257.41 305.50 222.06 357.82 138.62 373.38 C 154.18 289.94 206.50 254.59 256.00 256.00 Z" />
+        <path
+            android:fillColor="#86D9B9"
+            android:pathData="M 256.00 256.00 C 206.50 257.41 154.18 222.06 138.62 138.62 C 222.06 154.18 257.41 206.50 256.00 256.00 Z" />
+        <!-- gold coin -->
+        <path android:pathData="M 256 176 a 80 80 0 1 0 0 160 a 80 80 0 1 0 0 -160 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="0.363"
+                    android:startY="0.363"
+                    android:endX="0.637"
+                    android:endY="0.637">
+                    <item android:offset="0.0" android:color="#FFFFD68F" />
+                    <item android:offset="1.0" android:color="#FFFFC56B" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Rupee glyph: two top bars, bowl and diagonal leg, with generous spacing so it stays
+             legible at launcher size. -->
+        <group
+            android:translateX="206"
+            android:translateY="196">
+            <path
+                android:pathData="M 10 8 H 82"
+                android:strokeColor="#0E4436"
+                android:strokeWidth="14"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round" />
+            <path
+                android:pathData="M 10 34 H 86"
+                android:strokeColor="#0E4436"
+                android:strokeWidth="14"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round" />
+            <path
+                android:pathData="M 56 8 C 74 8 86 17 86 34 C 86 48 72 54 52 54"
+                android:strokeColor="#0E4436"
+                android:strokeWidth="14"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round" />
+            <path
+                android:pathData="M 48 54 C 56 72 68 94 84 111"
+                android:strokeColor="#0E4436"
+                android:strokeWidth="14"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round" />
+        </group>
+    </group>
+</vector>
